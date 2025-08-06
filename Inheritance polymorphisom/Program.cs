@@ -114,12 +114,47 @@ namespace Inheritance_polymorphisom
             Console.WriteLine(dob);
         }
     }
+
+
+    // Polymorphism example with method overriding
+    class Animal
+    {
+        public virtual void Sound()
+        {
+            Console.WriteLine("Animal makes sound");
+        }
+    }
+
+    class Dog : Animal
+    {
+        public override void Sound()
+        {
+            Console.WriteLine("Dog barks");
+        }
+    }
+
+    class Cat : Animal
+    {
+        public override void Sound()
+        {
+            Console.WriteLine("Cat meows");
+        }
+    }
+
     internal class Program
     {    
         static void Main(string[] args)
         {
-                //C obj = new C(1, 2, 3);
-                C obj = new C();
-            }
+
+
+            Animal a1 = new Dog();
+            Animal a2 = new Cat();
+
+            a1.Sound();  // Output: Dog barks
+            a2.Sound();  // Output: Cat meows
+
+            //C obj = new C(1, 2, 3);
+            // C obj = new C();
+        }
         }
 }
